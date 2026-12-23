@@ -1,0 +1,14 @@
+name: Keep Render Bot Awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping moidoktor-gkt-bot on Render
+        run: |
+          curl -fsS --max-time 30 https://moidoktor-gkt-bot.onrender.com/
